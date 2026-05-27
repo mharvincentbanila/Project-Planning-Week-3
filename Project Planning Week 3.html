@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultivating Change | Urban Agriculture Platform</title>
+    
+    <!-- Premium Font Integration -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: { amber: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0c0a09; }
+        ::-webkit-scrollbar-thumb { background: #292524; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+        
+        /* Ultra-smooth Page Transitions */
+        @keyframes scaleFadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.99); filter: blur(4px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+        .page-enter {
+            animation: scaleFadeIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Ambient Background Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1.05); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        .animate-ambient {
+            animation: float 25s ease-in-out infinite alternate;
+        }
+    </style>
+</head>
+<body class="bg-stone-950 text-stone-300 font-sans antialiased selection:bg-amber-500 selection:text-stone-900 flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 px-6 md:px-8 flex justify-between items-center bg-stone-950/70 backdrop-blur-2xl border-b border-stone-800/50 shadow-2xl" aria-label="Main Navigation">
+        <!-- Brand -->
+        <button data-page="home" class="nav-trigger flex items-center gap-3 group focus:outline-none rounded-xl" aria-label="Home">
+            <div class="bg-gradient-to-br from-amber-400 to-amber-600 p-2 rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.3)] group-hover:scale-105 transition-transform duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-stone-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+            </div>
+            <span class="text-xl font-extrabold tracking-wide text-stone-100 hidden sm:block">Cultivating<span class="text-amber-500">Change</span></span>
+        </button>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center space-x-1 border border-stone-800/80 rounded-full p-1.5 bg-stone-900/40 shadow-inner">
+            <button data-page="home" class="nav-trigger desktop-nav-btn text-xs font-bold tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 uppercase focus:outline-none text-stone-950 bg-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.4)]">Home</button>
+            <button data-page="about" class="nav-trigger desktop-nav-btn text-xs font-bold tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 uppercase focus:outline-none hover:text-amber-400 text-stone-400 hover:bg-stone-800/80">About</button>
+            <button data-page="livestock" class="nav-trigger desktop-nav-btn text-xs font-bold tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 uppercase focus:outline-none hover:text-amber-400 text-stone-400 hover:bg-stone-800/80">Directory</button>
+            <button data-page="contact" class="nav-trigger desktop-nav-btn text-xs font-bold tracking-widest px-6 py-2.5 rounded-full transition-all duration-300 uppercase focus:outline-none hover:text-amber-400 text-stone-400 hover:bg-stone-800/80">Contact</button>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-stone-300 hover:text-amber-500 transition focus:outline-none bg-stone-900 border border-stone-800 rounded-xl p-2.5 z-50">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <!-- Mobile Nav Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-stone-950/95 backdrop-blur-3xl flex flex-col items-center justify-center space-y-6 opacity-0 pointer-events-none transition-all duration-500 z-40">
+            <button data-page="home" class="nav-trigger mobile-nav-btn text-3xl font-extrabold tracking-widest transition-transform uppercase text-amber-500 scale-110">Home</button>
+            <button data-page="about" class="nav-trigger mobile-nav-btn text-3xl font-extrabold tracking-widest transition-all uppercase text-stone-500 hover:text-amber-500">About</button>
+            <button data-page="livestock" class="nav-trigger mobile-nav-btn text-3xl font-extrabold tracking-widest transition-all uppercase text-stone-500 hover:text-amber-500">Directory</button>
+            <button data-page="contact" class="nav-trigger mobile-nav-btn text-3xl font-extrabold tracking-widest transition-all uppercase text-stone-500 hover:text-amber-500">Contact</button>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Container -->
+    <main class="flex-grow relative flex flex-col w-full">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="page-home" class="page-view block flex-grow w-full">
+            <section class="relative w-full min-h-[95vh] flex flex-col items-center justify-center overflow-hidden pt-32 pb-20">
+                <!-- Advanced Background -->
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2000&auto=format&fit=crop" alt="Agriculture Field" class="w-full h-full object-cover animate-ambient opacity-50">
+                    <div class="absolute inset-0 bg-gradient-to-b from-stone-950/90 via-stone-950/70 to-stone-950"></div>
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-900/20 via-transparent to-transparent"></div>
+                </div>
+
+                <div class="relative z-10 px-6 text-center w-full max-w-5xl mx-auto flex flex-col items-center">
+                    <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-stone-900/50 border border-stone-700/50 text-stone-300 font-semibold tracking-wide text-xs md:text-sm backdrop-blur-md mb-8">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        Platform Live & Active in Metro Manila
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-[1.05] drop-shadow-2xl mb-8">
+                        Cultivating <br/> 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Change</span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-2xl text-stone-400 font-medium mb-12 max-w-2xl leading-relaxed">
+                        A centralized digital command center for urban agriculture, livestock tracking, and seamless community food access.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <button data-page="livestock" class="nav-trigger w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-8 py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.25)] hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:-translate-y-1">
+                            Explore Directory
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <button data-page="about" class="nav-trigger w-full sm:w-auto bg-stone-900/80 backdrop-blur-xl border border-stone-700/50 hover:bg-stone-800 text-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                            Our Mission
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modern Bento Grid Below Hero -->
+                <div class="relative z-10 w-full max-w-6xl mx-auto mt-24 px-6 grid md:grid-cols-3 gap-6">
+                    <div class="bg-stone-900/60 backdrop-blur-xl border border-stone-800/80 p-8 rounded-3xl hover:border-amber-500/50 transition-colors">
+                        <div class="w-12 h-12 bg-stone-950 rounded-xl flex items-center justify-center border border-stone-800 mb-6 text-amber-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Streamlined Ops</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">Advanced tools for managing crop cycles and logistical complexities of micro-farming.</p>
+                    </div>
+                    <div class="bg-stone-900/60 backdrop-blur-xl border border-stone-800/80 p-8 rounded-3xl hover:border-amber-500/50 transition-colors">
+                        <div class="w-12 h-12 bg-stone-950 rounded-xl flex items-center justify-center border border-stone-800 mb-6 text-amber-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Direct Connections</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">Connects farmers instantly with local pantries and neighbors, cutting out middlemen.</p>
+                    </div>
+                    <div class="bg-stone-900/60 backdrop-blur-xl border border-stone-800/80 p-8 rounded-3xl hover:border-amber-500/50 transition-colors">
+                        <div class="w-12 h-12 bg-stone-950 rounded-xl flex items-center justify-center border border-stone-800 mb-6 text-amber-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Verified Sellers</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">A robust security protocol ensuring that every profile and animal listed is legitimate.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== ABOUT PAGE ==================== -->
+        <div id="page-about" class="page-view hidden flex-grow bg-stone-950 w-full pt-28">
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-24 w-full">
+                <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                    
+                    <!-- Left: Typography & Vision -->
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-3 mb-6">
+                            <div class="h-px w-8 bg-amber-500"></div>
+                            <span class="text-amber-500 font-bold tracking-widest uppercase text-xs">Our Vision</span>
+                        </div>
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 tracking-tight leading-[1.1]">
+                            The Future Of <br/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-stone-400 to-stone-600">Urban Farming.</span>
+                        </h2>
+                        <p class="mb-8 leading-relaxed text-lg text-stone-400 font-medium">
+                            "Our farm" embodies the collective strength of our urban growers, transforming scattered plots of land into a connected, highly productive agricultural network. By utilizing modern technology, we merge tradition with innovation.
+                        </p>
+                        <div class="bg-gradient-to-br from-stone-900 to-stone-950 border border-stone-800 p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 blur-[50px] rounded-full"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-stone-700 mb-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14.017 21v-7.391c0-5.714 4.133-8.86 9.983-9.609v3.293c-3.136.634-4.992 2.748-4.992 5.908h4.992v7.8h-9.983zm-14.017 0v-7.391c0-5.714 4.133-8.86 9.983-9.609v3.293c-3.136.634-4.992 2.748-4.992 5.908h4.992v7.8h-9.983z"/>
+                            </svg>
+                            <p class="relative z-10 leading-relaxed text-stone-300 font-medium italic">
+                                "By providing intuitive digital management tools, we empower individual farmers and backyard gardeners to plan, monitor, and scale their production with professional-grade precision."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Asymmetrical Image Composition -->
+                    <div class="order-1 lg:order-2 relative h-[500px] md:h-[650px] w-full">
+                        <!-- Background Blob -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-amber-600/10 blur-[100px] rounded-full"></div>
+                        
+                        <!-- Image 1 (Large) -->
+                        <div class="absolute top-0 right-0 w-[70%] h-[70%] rounded-[2rem] overflow-hidden shadow-2xl border border-stone-800 z-10">
+                            <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Fresh Crops">
+                        </div>
+                        
+                        <!-- Image 2 (Floating overlay) -->
+                        <div class="absolute bottom-10 left-0 w-[55%] h-[50%] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-4 border-stone-950 z-20">
+                            <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Farmer holding produce">
+                        </div>
+
+                        <!-- Data Card Overlay -->
+                        <div class="absolute top-1/2 left-4 -translate-y-1/2 bg-stone-900/90 backdrop-blur-md border border-stone-700 p-4 rounded-2xl shadow-xl z-30 flex items-center gap-4">
+                            <div class="bg-amber-500/20 p-2 rounded-lg text-amber-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400 font-bold uppercase tracking-wider">Yield Increase</p>
+                                <p class="text-xl font-black text-white">+ 42.8%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== LIVESTOCK DIRECTORY PAGE ==================== -->
+        <div id="page-livestock" class="page-view hidden flex-grow bg-stone-950 w-full pt-28">
+            <section class="max-w-7xl mx-auto px-6 lg:px-12 py-12 w-full">
+                
+                <!-- App Header UI -->
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-stone-800 pb-8 gap-6">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight mb-2">Livestock Hub</h2>
+                        <p class="text-stone-400 font-medium">Manage assets, filter local listings, and communicate.</p>
+                    </div>
+                    
+                    <!-- Mock App Controls -->
+                    <div class="flex items-center gap-3 w-full md:w-auto">
+                        <div class="relative w-full md:w-64">
+                            <input type="text" placeholder="Search resources..." class="w-full bg-stone-900 border border-stone-800 text-sm text-stone-300 rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                        </div>
+                        <button class="bg-stone-900 border border-stone-800 p-2.5 rounded-xl text-stone-400 hover:text-white hover:border-stone-600 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tool Cards Grid -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-gradient-to-b from-stone-900 to-stone-950 border border-stone-800 p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-amber-500/5 group flex flex-col h-full relative">
+                        <div class="flex justify-between items-start mb-10">
+                            <div class="bg-stone-950 p-3.5 rounded-2xl border border-stone-800 group-hover:bg-amber-500 group-hover:border-amber-500 group-hover:text-stone-950 text-white transition-all duration-300 shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 bg-stone-800 text-stone-400 rounded-lg uppercase tracking-wide">Core</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Inventory Management</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed mb-8 flex-1">A robust database allowing farmers to meticulously add, edit, and track individual animal profiles, including tags, breed, and detailed medical history.</p>
+                        <div class="pt-4 border-t border-stone-800 flex items-center justify-between text-sm font-semibold text-amber-500 group-hover:text-amber-400">
+                            Launch Module <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="bg-gradient-to-b from-stone-900 to-stone-950 border border-stone-800 p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-amber-500/5 group flex flex-col h-full relative">
+                        <div class="flex justify-between items-start mb-10">
+                            <div class="bg-stone-950 p-3.5 rounded-2xl border border-stone-800 group-hover:bg-amber-500 group-hover:border-amber-500 group-hover:text-stone-950 text-white transition-all duration-300 shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 bg-amber-500/20 text-amber-500 rounded-lg uppercase tracking-wide flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Network
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Marketplace Filter</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed mb-8 flex-1">A powerful algorithmic tool for buyers to search for specific livestock by exact category, precise location radius, and flexible price parameters.</p>
+                        <div class="pt-4 border-t border-stone-800 flex items-center justify-between text-sm font-semibold text-amber-500 group-hover:text-amber-400">
+                            Search Listings <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="bg-gradient-to-b from-stone-900 to-stone-950 border border-stone-800 p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-amber-500/5 group flex flex-col h-full relative">
+                        <div class="flex justify-between items-start mb-10">
+                            <div class="bg-stone-950 p-3.5 rounded-2xl border border-stone-800 group-hover:bg-amber-500 group-hover:border-amber-500 group-hover:text-stone-950 text-white transition-all duration-300 shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                </svg>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 bg-stone-800 text-stone-400 rounded-lg uppercase tracking-wide">Comms</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Direct Inquiry</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed mb-8 flex-1">A seamless, end-to-end encrypted communication feature integrated into profiles, allowing buyers to securely contact sellers.</p>
+                        <div class="pt-4 border-t border-stone-800 flex items-center justify-between text-sm font-semibold text-amber-500 group-hover:text-amber-400">
+                            Open Inbox <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== CONTACT PAGE ==================== -->
+        <div id="page-contact" class="page-view hidden flex-grow bg-stone-950 w-full pt-28 pb-12">
+            <section class="max-w-6xl mx-auto px-6 lg:px-12 py-12 w-full flex items-center min-h-[75vh]">
+                <div class="w-full bg-stone-900/40 backdrop-blur-3xl border border-stone-800 p-8 md:p-14 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                    
+                    <!-- Ambient Glows -->
+                    <div class="absolute -top-32 -right-32 w-96 h-96 bg-amber-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+                    
+                    <div class="relative z-10 grid lg:grid-cols-5 gap-12 lg:gap-20">
+                        <!-- Left Info -->
+                        <div class="lg:col-span-2 flex flex-col justify-center">
+                            <div class="inline-flex items-center gap-3 mb-4">
+                                <div class="h-px w-6 bg-amber-500"></div>
+                                <span class="text-amber-500 font-bold tracking-widest uppercase text-xs">Reach Out</span>
+                            </div>
+                            <h2 class="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">Let's <br/>Connect.</h2>
+                            <p class="text-stone-400 mb-10 leading-relaxed font-medium">
+                                Whether you are an urban farmer looking to list your harvest, or a volunteer eager to assist, reach out to our team today.
+                            </p>
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4 text-stone-300 group">
+                                    <div class="p-3 bg-stone-950 rounded-xl border border-stone-800 text-amber-500 group-hover:border-amber-500/50 transition-all">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-0.5">Email Us</p>
+                                        <span class="font-semibold">hello@cultivatingchange.org</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 text-stone-300 group">
+                                    <div class="p-3 bg-stone-950 rounded-xl border border-stone-800 text-amber-500 group-hover:border-amber-500/50 transition-all">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-0.5">Location</p>
+                                        <span class="font-semibold">Mandaluyong City, Metro Manila</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Form -->
+                        <form class="lg:col-span-3 space-y-5 bg-stone-950/60 p-8 rounded-3xl border border-stone-800/80 shadow-inner">
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div class="space-y-1.5">
+                                    <label for="name" class="block text-xs font-bold text-stone-400 pl-1">Full Name</label>
+                                    <input type="text" id="name" placeholder="Jane Doe" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-4 py-3.5 text-white placeholder-stone-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition text-sm">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label for="email" class="block text-xs font-bold text-stone-400 pl-1">Email Address</label>
+                                    <input type="email" id="email" placeholder="jane@example.com" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-4 py-3.5 text-white placeholder-stone-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition text-sm">
+                                </div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="message" class="block text-xs font-bold text-stone-400 pl-1">Your Message</label>
+                                <textarea id="message" rows="4" placeholder="How can we assist you today?" required class="w-full bg-stone-900 border border-stone-800 rounded-xl px-4 py-3.5 text-white placeholder-stone-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition text-sm resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-black py-4 rounded-xl transition duration-300 text-sm uppercase tracking-widest shadow-[0_0_15px_rgba(245,158,11,0.2)] mt-2">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Global Minimal Footer -->
+    <footer class="bg-stone-950 border-t border-stone-900 mt-auto relative z-20 w-full">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <p class="text-xs font-semibold text-stone-500">&copy; 2026 Cultivating Change. All rights reserved.</p>
+            </div>
+            <div class="flex gap-6 text-xs text-stone-500 font-bold uppercase tracking-wider">
+                <a href="#" class="hover:text-amber-500 transition-colors">Privacy</a>
+                <a href="#" class="hover:text-amber-500 transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SPA Logic Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navTriggers = document.querySelectorAll('.nav-trigger');
+            const pageViews = document.querySelectorAll('.page-view');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let menuOpen = false;
+
+            function switchPage(targetPageId) {
+                // Hide all views
+                pageViews.forEach(page => {
+                    page.classList.add('hidden');
+                    page.classList.remove('page-enter');
+                });
+
+                // Show target view and animate
+                const targetPage = document.getElementById('page-' + targetPageId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                    // Micro-delay to ensure CSS animation re-triggers
+                    setTimeout(() => targetPage.classList.add('page-enter'), 10);
+                }
+
+                // Update Desktop Navigation State
+                document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
+                    if (btn.dataset.page === targetPageId) {
+                        btn.classList.add('bg-amber-500', 'text-stone-950', 'shadow-[0_0_15px_rgba(245,158,11,0.4)]');
+                        btn.classList.remove('text-stone-400', 'hover:bg-stone-800/80', 'hover:text-amber-400');
+                    } else {
+                        btn.classList.remove('bg-amber-500', 'text-stone-950', 'shadow-[0_0_15px_rgba(245,158,11,0.4)]');
+                        btn.classList.add('text-stone-400', 'hover:bg-stone-800/80', 'hover:text-amber-400');
+                    }
+                });
+
+                // Update Mobile Navigation State
+                document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                    if (btn.dataset.page === targetPageId) {
+                        btn.classList.add('text-amber-500', 'scale-110');
+                        btn.classList.remove('text-stone-500');
+                    } else {
+                        btn.classList.remove('text-amber-500', 'scale-110');
+                        btn.classList.add('text-stone-500');
+                    }
+                });
+
+                window.scrollTo(0, 0);
+
+                if (menuOpen) {
+                    toggleMobileMenu();
+                }
+            }
+
+            function toggleMobileMenu() {
+                menuOpen = !menuOpen;
+                mobileMenuBtn.setAttribute('aria-expanded', menuOpen);
+                
+                if (menuOpen) {
+                    mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                    document.body.style.overflow = 'hidden';
+                    mobileMenuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+                    mobileMenuBtn.classList.add('bg-amber-500', 'border-amber-500');
+                    mobileMenuBtn.classList.remove('bg-stone-900', 'border-stone-800');
+                } else {
+                    mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                    mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                    document.body.style.overflow = 'auto';
+                    mobileMenuBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>`;
+                    mobileMenuBtn.classList.remove('bg-amber-500', 'border-amber-500');
+                    mobileMenuBtn.classList.add('bg-stone-900', 'border-stone-800');
+                }
+            }
+
+            navTriggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    const targetPage = e.currentTarget.dataset.page;
+                    if (targetPage) {
+                        switchPage(targetPage);
+                    }
+                });
+            });
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            document.getElementById('page-home').classList.add('page-enter');
+        });
+    </script>
+</body>
+</html>
